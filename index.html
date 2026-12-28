@@ -577,6 +577,11 @@ body {
             btn.setAttribute('aria-selected', on ? 'true' : 'false');
         });
         store('dd.tab', name);
+        try {
+            if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+                window.goatcounter.count({ path: '/tab/' + name, event: true });
+            }
+        } catch (e) {}
         if (!opts || !opts.keepScroll) window.scrollTo(0, 0);
         if (name === 'quran') loadIndex();
         if (name === 'mawaqit') initMawaqit();
@@ -1225,5 +1230,6 @@ body {
     showTab(TABS.indexOf(savedTab) !== -1 ? savedTab : 'su2al', { keepScroll: true });
 })();
 </script>
+<script data-goatcounter="https://daqiqadeen.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
