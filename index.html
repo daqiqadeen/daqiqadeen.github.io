@@ -325,6 +325,21 @@ body { background: var(--ds-page); }
   font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer;
 }
 
+/* ---- warm paper background with a faint khatam lattice ---- */
+html { background: #f6efdd; }
+body {
+  background-color: #f6efdd;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%230b4a31' stroke-opacity='0.07' stroke-width='1'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Crect x='-24' y='-24' width='48' height='48'/%3E%3Crect x='-24' y='-24' width='48' height='48' transform='rotate(45 0 0)'/%3E%3Crect x='72' y='-24' width='48' height='48'/%3E%3Crect x='72' y='-24' width='48' height='48' transform='rotate(45 96 0)'/%3E%3Crect x='-24' y='72' width='48' height='48'/%3E%3Crect x='-24' y='72' width='48' height='48' transform='rotate(45 0 96)'/%3E%3Crect x='72' y='72' width='48' height='48'/%3E%3Crect x='72' y='72' width='48' height='48' transform='rotate(45 96 96)'/%3E%3C/g%3E%3Cg fill='%23d3ab5b' fill-opacity='0.18'%3E%3Ccircle cx='48' cy='48' r='1.6'/%3E%3Ccircle cx='0' cy='0' r='1.6'/%3E%3Ccircle cx='96' cy='0' r='1.6'/%3E%3Ccircle cx='0' cy='96' r='1.6'/%3E%3Ccircle cx='96' cy='96' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment: fixed;
+}
+.dd { background: transparent; }
+.dd-card { background: #fffdf8; }
+.dd-ayahs { background: #fffdf8; }
+.dd-counter { background: #fffdf8; }
+.dd-sura { background: #fffdf8; }
+.dd-sec-sub { color: #6b7a71; }
+.dd-intro { color: #4f6157; }
+
 </style>
 </head>
 <body>
@@ -540,23 +555,52 @@ body { background: var(--ds-page); }
     document.getElementById('today-question').textContent = today.question;
 
     var todayBody = document.getElementById('today-body');
-    var revealBtn = el('button', 'dd-btn dd-btn-primary dd-gap', 'شوف الإجابة');
-    revealBtn.type = 'button';
-    todayBody.appendChild(revealBtn);
-    revealBtn.addEventListener('click', function () {
+    var daily = null;                       // today's Short, when daily.json has it
+    var SHORTS_TAB = 'https://www.youtube.com/@daqiqadeen/shorts';
+
+    function cairoToday() {
+        try {
+            return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
+        } catch (e) {
+            var n = new Date();
+            return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+        }
+    }
+    function loadDaily() {
+        return Promise.race([
+            fetch('daily.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+            new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 1500); })
+        ]);
+    }
+    function paintToday() {
         todayBody.textContent = '';
-        var box = el('div', 'dd-answer');
-        box.setAttribute('role', 'region');
-        box.setAttribute('aria-label', 'الإجابة');
-        today.answer.forEach(function (line) { box.appendChild(el('p', '', line)); });
-        todayBody.appendChild(box);
-        var video = el('a', 'dd-btn dd-btn-ghost dd-gap');
-        video.href = 'https://www.youtube.com/shorts/' + today.id;
-        video.target = '_blank';
-        video.rel = 'noopener noreferrer';
-        video.appendChild(el('span', 'dd-play', '▶'));
-        video.appendChild(document.createTextNode(' شوف الفيديو'));
-        todayBody.appendChild(video);
+        var reveal = el('button', 'dd-btn dd-btn-primary dd-gap', 'شوف الإجابة');
+        reveal.type = 'button';
+        todayBody.appendChild(reveal);
+        reveal.addEventListener('click', function () {
+            todayBody.textContent = '';
+            var box = el('div', 'dd-answer');
+            box.setAttribute('role', 'region');
+            box.setAttribute('aria-label', 'الإجابة');
+            var lines = (daily && daily.answer && daily.answer.length) ? daily.answer : today.answer;
+            lines.forEach(function (line) { box.appendChild(el('p', '', line)); });
+            todayBody.appendChild(box);
+            var video = el('a', 'dd-btn dd-btn-ghost dd-gap');
+            video.href = (daily && daily.id && daily.question) ? 'https://www.youtube.com/shorts/' + daily.id : SHORTS_TAB;
+            video.target = '_blank';
+            video.rel = 'noopener noreferrer';
+            video.appendChild(el('span', 'dd-play', '▶'));
+            video.appendChild(document.createTextNode(' شوف الفيديو'));
+            todayBody.appendChild(video);
+        });
+    }
+    paintToday();
+    loadDaily().then(function (entry) {
+        if (entry && entry.date === cairoToday() && entry.id && entry.question) {
+            daily = entry;
+            if (entry.question) document.getElementById('today-question').textContent = entry.question;
+            paintToday();
+        }
     });
 
     function score() {
