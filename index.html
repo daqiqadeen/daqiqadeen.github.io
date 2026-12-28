@@ -340,6 +340,40 @@ body {
 .dd-sec-sub { color: #6b7a71; }
 .dd-intro { color: #4f6157; }
 
+/* ---- مواقيت + قبلة ---- */
+.dd-next { text-align: center; }
+.dd-next-label { margin: 0; font-size: 12px; color: #7a8a81; }
+.dd-next-name { margin: 6px 0 0; font-size: 26px; font-weight: 800; color: #0b4a31; }
+.dd-next-time { margin: 2px 0 0; font-size: 17px; color: #9a6a2a; font-weight: 700;
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-variant-numeric: lining-nums; }
+.dd-next-count { margin: 8px 0 0; font-size: 14px; color: #4f6157; }
+.dd-times { list-style: none; margin: 12px 0 0; padding: 0; }
+.dd-time { display: flex; align-items: center; justify-content: space-between;
+  background: #fffdf8; border: 1px solid #e6ede8; border-radius: 14px; padding: 12px 14px; margin: 0 0 8px; }
+.dd-time-name { font-size: 15px; color: #16281f; font-weight: 600; }
+.dd-time-val { font-size: 16px; color: #0b4a31; font-weight: 700;
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-variant-numeric: lining-nums; }
+.dd-time-next { border-color: #d3ab5b; box-shadow: 0 0 0 2px rgba(211,171,91,.22); }
+.dd-time-next .dd-time-name { color: #0b4a31; font-weight: 800; }
+
+.dd-qibla { text-align: center; margin-top: 4px; }
+.dd-qibla-title { margin: 0; font-size: 13px; font-weight: 700; color: #0b4a31; }
+.dd-qibla-num { margin: 6px 0 10px; font-size: 15px; color: #4f6157; }
+.dd-compass { width: 190px; height: 190px; margin: 0 auto 10px; position: relative; }
+.dd-rose { position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #fdf8ea 0%, #f3ead3 70%, #e9dcbe 100%);
+  border: 2px solid #d3ab5b; transition: transform .12s linear; }
+.dd-rose span { position: absolute; font-size: 12px; font-weight: 700; color: #0b4a31; }
+.dd-rose-n { top: 4px; left: 50%; transform: translateX(-50%); color: #9a6a2a; }
+.dd-rose-s { bottom: 4px; left: 50%; transform: translateX(-50%); }
+.dd-rose-e { right: 6px; top: 50%; transform: translateY(-50%); }
+.dd-rose-w { left: 6px; top: 50%; transform: translateY(-50%); }
+.dd-needle { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-origin: 0 0; }
+.dd-needle-tip { position: absolute; left: -8px; top: -72px; width: 16px; height: 76px;
+  background: linear-gradient(180deg, #d3ab5b 0%, #d3ab5b 62%, rgba(211,171,91,.25) 100%);
+  clip-path: polygon(50% 0, 100% 78%, 50% 100%, 0 78%); }
+.dd-qibla-hint { margin: 0 0 12px; font-size: 12.5px; color: #6b7a71; line-height: 1.6; }
+
 </style>
 </head>
 <body>
@@ -448,6 +482,39 @@ body {
     </div>
   </section>
 
+  <section class="dd-panel" id="panel-mawaqit" role="tabpanel" aria-labelledby="tab-mawaqit" hidden>
+    <header class="dd-sec-head">
+      <h2 class="dd-sec-title">مواقيت الصلاة</h2>
+      <p class="dd-sec-sub" id="mq-place">المحلة الكبرى · هيئة المساحة المصرية</p>
+    </header>
+
+    <div class="dd-card dd-next" id="mq-next">
+      <p class="dd-next-label" id="mq-next-label">الصلاة الجاية</p>
+      <p class="dd-next-name" id="mq-next-name">—</p>
+      <p class="dd-next-time" id="mq-next-time"></p>
+      <p class="dd-next-count" id="mq-next-count"></p>
+    </div>
+
+    <ul class="dd-times" id="mq-times"></ul>
+    <p class="dd-credit" id="mq-credit">المواقيت من aladhan.com — بتوقيت القاهرة.</p>
+
+    <div class="dd-card dd-qibla">
+      <p class="dd-qibla-title">اتجاه القبلة</p>
+      <p class="dd-qibla-num" id="mq-bearing">—</p>
+      <div class="dd-compass" id="mq-compass">
+        <div class="dd-rose" id="mq-rose">
+          <span class="dd-rose-n">ش</span>
+          <span class="dd-rose-e">ق</span>
+          <span class="dd-rose-s">ج</span>
+          <span class="dd-rose-w">غ</span>
+          <div class="dd-needle" id="mq-needle"><span class="dd-needle-tip"></span></div>
+        </div>
+      </div>
+      <p class="dd-qibla-hint" id="mq-hint">اضغط الزرار وشوف البوصلة، ولف الموبايل لما السهم الذهبي يبقى لفوق.</p>
+      <button type="button" class="dd-btn dd-btn-primary" id="mq-start">شغّل البوصلة</button>
+    </div>
+  </section>
+
 </main>
 
 <nav class="dd-tabs" role="tablist" aria-label="أقسام التطبيق">
@@ -462,6 +529,9 @@ body {
   </button>
   <button type="button" class="dd-tab" id="tab-tasbih" role="tab" data-panel="tasbih" aria-selected="false" aria-controls="panel-tasbih">
     <span class="dd-tab-ico" aria-hidden="true">◎</span><span>تسبيح</span>
+  </button>
+  <button type="button" class="dd-tab" id="tab-mawaqit" role="tab" data-panel="mawaqit" aria-selected="false" aria-controls="panel-mawaqit">
+    <span class="dd-tab-ico" aria-hidden="true">◔</span><span>مواقيت</span>
   </button>
 </nav>
 
@@ -497,7 +567,7 @@ body {
     }
 
     /* ---------- tabs ---------- */
-    var TABS = ['su2al', 'quran', 'duas', 'tasbih'];
+    var TABS = ['su2al', 'quran', 'duas', 'tasbih', 'mawaqit'];
     function showTab(name, opts) {
         TABS.forEach(function (t) {
             var panel = document.getElementById('panel-' + t);
@@ -509,6 +579,7 @@ body {
         store('dd.tab', name);
         if (!opts || !opts.keepScroll) window.scrollTo(0, 0);
         if (name === 'quran') loadIndex();
+        if (name === 'mawaqit') initMawaqit();
     }
     TABS.forEach(function (t) {
         document.getElementById('tab-' + t).addEventListener('click', function () { showTab(t); });
@@ -955,6 +1026,199 @@ body {
     });
     renderChips();
     renderCount();
+
+
+    /* ---------- مواقيت الصلاة والقبلة ---------- */
+    var LOC = { lat: 30.9706, lon: 31.1669, city: 'المحلة الكبرى', method: 5 };
+    var KAABA = { lat: 21.4225, lon: 39.8262 };
+    var PRAYERS = [
+        { key: 'Fajr', name: 'الفجر' },
+        { key: 'Sunrise', name: 'الشروق' },
+        { key: 'Dhuhr', name: 'الظهر' },
+        { key: 'Asr', name: 'العصر' },
+        { key: 'Maghrib', name: 'المغرب' },
+        { key: 'Isha', name: 'العشاء' }
+    ];
+    var mqState = { timings: null, date: null, ready: false, tick: null };
+    var qiblaBearing = (function () {
+        var p1 = LOC.lat * Math.PI / 180, p2 = KAABA.lat * Math.PI / 180;
+        var dl = (KAABA.lon - LOC.lon) * Math.PI / 180;
+        var y = Math.sin(dl);
+        var x = Math.cos(p1) * Math.tan(p2) - Math.sin(p1) * Math.cos(dl);
+        return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+    })();
+
+    function cairoParts(d) {
+        try {
+            var fmt = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+            });
+            var parts = fmt.formatToParts(d).reduce(function (acc, p) { acc[p.type] = p.value; return acc; }, {});
+            return { date: parts.year + '-' + parts.month + '-' + parts.day, h: +parts.hour, m: +parts.minute, s: +parts.second };
+        } catch (e) {
+            var n = new Date();
+            return { date: n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'), h: n.getHours(), m: n.getMinutes(), s: n.getSeconds() };
+        }
+    }
+    function apiDate(iso) { var p = iso.split('-'); return p[2] + '-' + p[1] + '-' + p[0]; }
+    function hm(str) { var p = String(str).slice(0, 5).split(':'); return (+p[0]) * 60 + (+p[1]); }
+    function clock(minutes) {
+        var h = Math.floor(minutes / 60) % 24, m = minutes % 60;
+        return arabicNumber(String(h).padStart(2, '0')) + ':' + arabicNumber(String(m).padStart(2, '0'));
+    }
+
+    function renderTimes() {
+        var list = document.getElementById('mq-times');
+        list.textContent = '';
+        if (!mqState.timings) return;
+        var now = cairoParts(new Date());
+        var nowMin = now.h * 60 + now.m;
+        var nextKey = nextPrayerKey(nowMin);
+        PRAYERS.forEach(function (p) {
+            var li = document.createElement('li');
+            var t = mqState.timings[p.key];
+            li.className = 'dd-time' + (p.key === nextKey ? ' dd-time-next' : '');
+            var name = el('span', 'dd-time-name', p.name);
+            var val = el('span', 'dd-time-val', clock(hm(t)));
+            li.appendChild(name); li.appendChild(val);
+            list.appendChild(li);
+        });
+    }
+    function nextPrayerKey(nowMin) {
+        var keys = PRAYERS.filter(function (p) { return p.key !== 'Sunrise'; });
+        for (var i = 0; i < keys.length; i += 1) {
+            if (hm(mqState.timings[keys[i].key]) > nowMin) return keys[i].key;
+        }
+        return 'Fajr';
+    }
+    function renderNext() {
+        var nameEl = document.getElementById('mq-next-name');
+        var timeEl = document.getElementById('mq-next-time');
+        var countEl = document.getElementById('mq-next-count');
+        var labelEl = document.getElementById('mq-next-label');
+        if (!mqState.timings) {
+            nameEl.textContent = 'بنحمّل المواقيت…';
+            timeEl.textContent = '';
+            countEl.textContent = '';
+            return;
+        }
+        var now = cairoParts(new Date());
+        var nowMin = now.h * 60 + now.m + now.s / 60;
+        var key = nextPrayerKey(nowMin);
+        var item = PRAYERS.filter(function (p) { return p.key === key; })[0];
+        var at = hm(mqState.timings[key]);
+        var diff = at - nowMin;
+        var tomorrow = diff <= 0;
+        if (tomorrow) diff += 24 * 60;
+        labelEl.textContent = tomorrow ? 'الصلاة الجاية بكرة' : 'الصلاة الجاية';
+        nameEl.textContent = item.name;
+        timeEl.textContent = clock(at);
+        var hh = Math.floor(diff / 60), mm = Math.floor(diff % 60), ss = Math.floor((diff * 60) % 60);
+        var parts = [];
+        if (hh > 0) parts.push(arabicNumber(hh) + ' ساعة');
+        parts.push(arabicNumber(mm) + ' دقيقة');
+        parts.push(arabicNumber(ss) + ' ثانية');
+        countEl.textContent = 'فاضل ' + parts.join(' و ');
+        renderTimes();
+    }
+    function mqStoreKey(iso) { return 'dd.mawaqit.' + iso; }
+    function loadMawaqit() {
+        var today = cairoParts(new Date()).date;
+        var cached = readJSON(mqStoreKey(today), null);
+        if (cached && cached.timings) {
+            mqState.timings = cached.timings; mqState.date = today; mqState.ready = true;
+            renderNext();
+        }
+        var any = readJSON('dd.mawaqit.last', null);
+        if (!mqState.timings && any && any.timings) {
+            mqState.timings = any.timings; mqState.date = any.date; mqState.ready = true;
+            renderNext();
+            document.getElementById('mq-credit').textContent = 'مواقيت ' + arabicNumber(any.date) + ' (آخر مرة اتصلنا بالنت).';
+        }
+        var url = 'https://api.aladhan.com/v1/timings/' + apiDate(today) +
+            '?latitude=' + LOC.lat + '&longitude=' + LOC.lon + '&method=' + LOC.method + '&timezonestring=Africa/Cairo';
+        return fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+            if (!j || !j.data || !j.data.timings) throw new Error('bad');
+            var t = j.data.timings;
+            var clean = {};
+            Object.keys(t).forEach(function (k) { clean[k] = t[k]; });
+            mqState.timings = clean; mqState.date = today; mqState.ready = true;
+            writeJSON(mqStoreKey(today), { date: today, timings: clean });
+            writeJSON('dd.mawaqit.last', { date: today, timings: clean });
+            document.getElementById('mq-credit').textContent = 'المواقيت من aladhan.com — بتوقيت القاهرة.';
+            renderNext();
+        }).catch(function () {
+            if (!mqState.timings) {
+                document.getElementById('mq-next-name').textContent = 'مش قادرين نجيب المواقيت';
+                document.getElementById('mq-next-count').textContent = 'اتأكد من النت وجرّب تاني.';
+            }
+        });
+    }
+    function initMawaqit() {
+        document.getElementById('mq-bearing').textContent = 'القبلة على ' + arabicNumber(Math.round(qiblaBearing)) + '° من الشمال';
+        document.getElementById('mq-needle').style.transform = 'rotate(' + qiblaBearing + 'deg)';
+        if (!mqState.ready) {
+            loadMawaqit();
+        } else {
+            renderNext();
+        }
+        if (!mqState.tick) {
+            mqState.tick = setInterval(function () {
+                if (!document.getElementById('panel-mawaqit').hidden) renderNext();
+            }, 1000);
+        }
+    }
+
+    var compassOn = false;
+    function setHint(text) { document.getElementById('mq-hint').textContent = text; }
+    function onOrient(e) {
+        var heading = null;
+        if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) heading = e.webkitCompassHeading;
+        else if (typeof e.alpha === 'number' && e.absolute) heading = 360 - e.alpha;
+        if (heading === null) return;
+        document.getElementById('mq-rose').style.transform = 'rotate(' + (-heading) + 'deg)';
+        setHint('درجة الموبايل ' + arabicNumber(Math.round(heading)) + '° — لف لما السهم الذهبي يبقى لفوق.');
+    }
+    function startCompass() {
+        if (compassOn) return;
+        var btn = document.getElementById('mq-start');
+        function attach() {
+            window.addEventListener('deviceorientationabsolute', onOrient, true);
+            window.addEventListener('deviceorientation', onOrient, true);
+            compassOn = true;
+            btn.textContent = 'البوصلة شغالة';
+            btn.disabled = true;
+            setHint('حرّك الموبايل شوية لحد ما القراءة تثبت.');
+        }
+        var DOE = window.DeviceOrientationEvent;
+        if (DOE && typeof DOE.requestPermission === 'function') {
+            setHint('السفاري بيسألك الإذن دلوقتي — اضغط «السماح».');
+            DOE.requestPermission().then(function (state) {
+                if (state === 'granted') attach();
+                else {
+                    setHint('الإذن مرفوض. تقدر تشوف الرقم فوق وتلف الموبايل بنفسك.');
+                    btn.textContent = 'جرّب تاني';
+                }
+            }).catch(function () {
+                setHint('مش قادرين نفتح البوصلة. استخدم الرقم ' + arabicNumber(Math.round(qiblaBearing)) + '° من الشمال.');
+                btn.textContent = 'جرّب تاني';
+            });
+            return;
+        }
+        if (!DOE) {
+            setHint('الموبايل ده مش فيه بوصلة. القبلة على ' + arabicNumber(Math.round(qiblaBearing)) + '° من الشمال.');
+            btn.disabled = true;
+            btn.textContent = 'مفيش بوصلة';
+            return;
+        }
+        attach();
+        setTimeout(function () {
+            if (!compassOn) return;
+            setHint('لو مفيش قراءة، الموبايل مش بيدعم البوصلة. القبلة على ' + arabicNumber(Math.round(qiblaBearing)) + '° من الشمال.');
+        }, 4000);
+    }
+    document.getElementById('mq-start').addEventListener('click', startCompass);
 
     /* ---------- start on the last tab ---------- */
     var savedTab = store('dd.tab');
