@@ -392,7 +392,7 @@ body {
 .dd-wird-btn {
   flex: 0 0 auto; min-width: 58px; border: 1px solid #dfe9e3; background: #fff; border-radius: 12px;
   padding: 9px 10px; font: inherit; font-size: 13px; font-weight: 700; color: #0b4a31; cursor: pointer;
-  font-variant-numeric: lining-nums;
+  font-variant-numeric: lining-nums; direction: ltr;
 }
 .dd-wird-btn[data-done="true"] { background: #0b4a31; border-color: #0b4a31; color: #f6e6bd; }
 .dd-wird-dua-title { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: #0b4a31; }
@@ -401,6 +401,8 @@ body {
 .dd-streak-num { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 800; color: #0b4a31;
   font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-variant-numeric: lining-nums; }
 .dd-streak-text { margin: 0; font-size: 13px; color: #6b7a71; }
+.dd-wird-done-note { margin: 10px 0 0; font-size: 13.5px; font-weight: 700; color: #0b4a31; text-align: center; }
+.dd-wird-done-note[hidden] { display: none; }
 .dd-wird-hint { margin: 10px 0 0; font-size: 12.5px; line-height: 1.7; color: #7a8a81; text-align: center; }
 </style>
 </head>
@@ -498,6 +500,7 @@ body {
         <p class="dd-streak-text" id="wird-streak-text">لسه ما بدأتش</p>
       </div>
       <button type="button" class="dd-btn dd-btn-primary" id="wird-done" style="width:100%">خلصت ورد النهارده</button>
+      <p class="dd-wird-done-note" id="wird-done-note" hidden></p>
       <p class="dd-wird-hint">الورد بيفضل مفتوح — ترجع له وقت ما تحب، وبكرة بيتغير لوحده.</p>
     </section>
   </section>
@@ -1376,6 +1379,14 @@ body {
         var btn = document.getElementById('wird-done');
         btn.textContent = done ? '✓ خلصت ورد النهارده' : 'خلصت ورد النهارده';
         btn.setAttribute('data-done', done ? 'true' : 'false');
+        var note = document.getElementById('wird-done-note');
+        if (done) {
+            note.textContent = 'ورد النهارده خلص. الصفحة فاضلة مفتوحة زي ما هي، وورد جديد مستنيك بكرة.';
+            note.hidden = false;
+        } else {
+            note.textContent = '';
+            note.hidden = true;
+        }
     }
     document.getElementById('wird-done').addEventListener('click', function () {
         var key = cairoKey(new Date());
