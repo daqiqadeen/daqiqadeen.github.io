@@ -480,8 +480,9 @@ body {
       <p class="dd-juz-sub" id="wird-juz-sub"></p>
       <button type="button" class="dd-juz-check" id="wird-done-top">علّم إنك خلصت الجزء</button>
       <div class="dd-juz-nav">
-        <button type="button" id="wird-prev">الجزء اللي قبله</button>
-        <button type="button" id="wird-next">الجزء اللي بعده</button>
+        <button type="button" id="wird-prev">اللي قبله</button>
+        <button type="button" id="wird-change">غيّر الجزء</button>
+        <button type="button" id="wird-next">اللي بعده</button>
       </div>
     </section>
 
@@ -1560,6 +1561,10 @@ body {
         wjSave(st);
         paintWirdAll(true);
         window.scrollTo(0, 0);
+    });
+    document.getElementById('wird-change').addEventListener('click', function () {
+        var grid = document.getElementById('wird-grid');
+        if (grid && grid.scrollIntoView) grid.scrollIntoView({ block: 'center', behavior: 'smooth' });
     });
 
     function initWird(force) {
