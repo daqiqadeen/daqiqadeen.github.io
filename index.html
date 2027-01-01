@@ -374,6 +374,34 @@ body {
   clip-path: polygon(50% 0, 100% 78%, 50% 100%, 0 78%); }
 .dd-qibla-hint { margin: 0 0 12px; font-size: 12.5px; color: #6b7a71; line-height: 1.6; }
 
+
+/* ---- ورد اليوم ---- */
+.dd-wird-head { text-align: center; margin: 4px 0 12px; }
+.dd-wird-date { margin: 6px 0 0; font-size: 13px; color: #6b7a71; }
+.dd-wird-ayah { background: #fffdf8; border: 1px solid #e6ede8; border-radius: 16px; padding: 16px 14px; margin-bottom: 12px; }
+.dd-wird-ayah-text { margin: 4px 0 0; font-size: 20px; line-height: 2.1; color: #16281f; text-align: center; }
+.dd-wird-ref { margin: 10px 0 0; font-size: 12.5px; color: #9a6a2a; text-align: center; font-weight: 700; }
+.dd-wird-note { margin: 10px 0 0; font-size: 14.5px; line-height: 1.85; color: #4f6157; }
+.dd-wird-card { background: #fffdf8; border: 1px solid #e6ede8; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+.dd-wird-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-top: 1px dashed #e8e2d4; }
+.dd-wird-item:first-child { border-top: 0; padding-top: 4px; }
+.dd-wird-item-text { flex: 1 1 auto; min-width: 0; }
+.dd-wird-text { margin: 0; font-size: 16.5px; line-height: 1.95; color: #16281f; }
+.dd-wird-fadl { margin: 6px 0 0; font-size: 13px; line-height: 1.7; color: #9a6a2a; }
+.dd-wird-item-meta { margin: 6px 0 0; font-size: 11.5px; color: #7a8a81; }
+.dd-wird-btn {
+  flex: 0 0 auto; min-width: 58px; border: 1px solid #dfe9e3; background: #fff; border-radius: 12px;
+  padding: 9px 10px; font: inherit; font-size: 13px; font-weight: 700; color: #0b4a31; cursor: pointer;
+  font-variant-numeric: lining-nums;
+}
+.dd-wird-btn[data-done="true"] { background: #0b4a31; border-color: #0b4a31; color: #f6e6bd; }
+.dd-wird-dua-title { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: #0b4a31; }
+.dd-wird-dua-text { margin: 0; font-size: 17px; line-height: 2; color: #16281f; }
+.dd-streak { display: flex; align-items: baseline; gap: 8px; margin: 2px 0 10px; }
+.dd-streak-num { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 800; color: #0b4a31;
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-variant-numeric: lining-nums; }
+.dd-streak-text { margin: 0; font-size: 13px; color: #6b7a71; }
+.dd-wird-hint { margin: 10px 0 0; font-size: 12.5px; line-height: 1.7; color: #7a8a81; text-align: center; }
 </style>
 </head>
 <body>
@@ -421,6 +449,57 @@ body {
     </section>
 
     <p class="dd-note" id="note"></p>
+  </section>
+
+  <section class="dd-panel" id="panel-wird" role="tabpanel" aria-labelledby="tab-wird" hidden>
+    <header class="dd-sec-head dd-wird-head">
+      <h2 class="dd-sec-title">ورد اليوم</h2>
+      <p class="dd-sec-sub" id="wird-date">آية وذكر وأذكار ودعاء — بيتغيروا كل يوم</p>
+    </header>
+
+    <section class="dd-wird-ayah" aria-labelledby="wird-ayah-label">
+      <div class="dd-card-head">
+        <span class="dd-label" id="wird-ayah-label">آية اليوم</span>
+      </div>
+      <p class="dd-wird-ayah-text" id="wird-ayah-text">بنجهّز آية النهارده…</p>
+      <p class="dd-wird-ref" id="wird-ayah-ref"></p>
+      <p class="dd-wird-note" id="wird-ayah-note"></p>
+      <button type="button" class="dd-btn dd-btn-ghost dd-gap" id="wird-open-surah">اقرا السورة</button>
+    </section>
+
+    <section class="dd-wird-card" aria-labelledby="wird-dhikr-label">
+      <div class="dd-card-head">
+        <span class="dd-label" id="wird-dhikr-label">ذكر اليوم</span>
+      </div>
+      <div id="wird-dhikr"></div>
+    </section>
+
+    <section class="dd-wird-card" aria-labelledby="wird-adhkar-label">
+      <div class="dd-card-head">
+        <span class="dd-label" id="wird-adhkar-label">أذكار</span>
+        <span class="dd-progress" id="wird-adhkar-progress"></span>
+      </div>
+      <div id="wird-adhkar"></div>
+    </section>
+
+    <section class="dd-wird-card" aria-labelledby="wird-dua-label">
+      <div class="dd-card-head">
+        <span class="dd-label" id="wird-dua-label">دعاء اليوم</span>
+      </div>
+      <div id="wird-dua"></div>
+    </section>
+
+    <section class="dd-wird-card" aria-labelledby="wird-streak-label">
+      <div class="dd-card-head">
+        <span class="dd-label" id="wird-streak-label">سلسلة الورد</span>
+      </div>
+      <div class="dd-streak">
+        <p class="dd-streak-num" id="wird-streak-num">٠</p>
+        <p class="dd-streak-text" id="wird-streak-text">لسه ما بدأتش</p>
+      </div>
+      <button type="button" class="dd-btn dd-btn-primary" id="wird-done" style="width:100%">خلصت ورد النهارده</button>
+      <p class="dd-wird-hint">الورد بيفضل مفتوح — ترجع له وقت ما تحب، وبكرة بيتغير لوحده.</p>
+    </section>
   </section>
 
   <section class="dd-panel" id="panel-quran" role="tabpanel" aria-labelledby="tab-quran" hidden>
@@ -521,6 +600,9 @@ body {
   <button type="button" class="dd-tab" id="tab-su2al" role="tab" data-panel="su2al" aria-selected="true" aria-controls="panel-su2al">
     <span class="dd-tab-ico" aria-hidden="true">؟</span><span>سؤال</span>
   </button>
+  <button type="button" class="dd-tab" id="tab-wird" role="tab" data-panel="wird" aria-selected="false" aria-controls="panel-wird">
+    <span class="dd-tab-ico" aria-hidden="true">☾</span><span>ورد</span>
+  </button>
   <button type="button" class="dd-tab" id="tab-quran" role="tab" data-panel="quran" aria-selected="false" aria-controls="panel-quran">
     <span class="dd-tab-ico" aria-hidden="true">۩</span><span>قرآن</span>
   </button>
@@ -567,7 +649,7 @@ body {
     }
 
     /* ---------- tabs ---------- */
-    var TABS = ['su2al', 'quran', 'duas', 'tasbih', 'mawaqit'];
+    var TABS = ['su2al', 'wird', 'quran', 'duas', 'tasbih', 'mawaqit'];
     function showTab(name, opts) {
         TABS.forEach(function (t) {
             var panel = document.getElementById('panel-' + t);
@@ -585,6 +667,7 @@ body {
         if (!opts || !opts.keepScroll) window.scrollTo(0, 0);
         if (name === 'quran') loadIndex();
         if (name === 'mawaqit') initMawaqit();
+        if (name === 'wird') initWird();
     }
     TABS.forEach(function (t) {
         document.getElementById('tab-' + t).addEventListener('click', function () { showTab(t); });
@@ -1224,6 +1307,207 @@ body {
         }, 4000);
     }
     document.getElementById('mq-start').addEventListener('click', startCompass);
+
+    /* ---------- ورد اليوم ---------- */
+    var WIRD = null;
+    var wirdReady = false;
+    var wirdDay = dayNumber();
+    var WIRD_COUNTS_KEY = 'dd.wird.counts';
+    var WIRD_DAYS_KEY = 'dd.wird.days';
+
+    function cairoKey(d) {
+        try {
+            return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(d);
+        } catch (e) {
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+    }
+    function cairoHourNow() {
+        try {
+            return parseInt(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Africa/Cairo' }).format(new Date()), 10);
+        } catch (e) { return new Date().getHours(); }
+    }
+    function wirdDateText() {
+        try {
+            return new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Africa/Cairo' }).format(new Date());
+        } catch (e) { return ''; }
+    }
+    function loadWird() {
+        if (WIRD) return Promise.resolve(WIRD);
+        return fetch('wird.json', { cache: 'no-store' }).then(function (r) {
+            if (!r.ok) throw new Error('wird');
+            return r.json();
+        }).then(function (data) { WIRD = data; return data; });
+    }
+    function wirdCounts() {
+        var all = readJSON(WIRD_COUNTS_KEY, null);
+        if (!all || all.date !== cairoKey(new Date())) return {};
+        return all.items || {};
+    }
+    function setWirdCount(key, value) {
+        var items = wirdCounts();
+        items[key] = value;
+        writeJSON(WIRD_COUNTS_KEY, { date: cairoKey(new Date()), items: items });
+    }
+    function wirdDayList() {
+        var list = readJSON(WIRD_DAYS_KEY, []);
+        return Object.prototype.toString.call(list) === '[object Array]' ? list : [];
+    }
+    function wirdDoneToday() { return wirdDayList().indexOf(cairoKey(new Date())) !== -1; }
+    function wirdStreak() {
+        var set = {};
+        wirdDayList().forEach(function (d) { set[d] = true; });
+        var cursor = new Date();
+        if (!set[cairoKey(cursor)]) cursor.setDate(cursor.getDate() - 1);
+        var n = 0;
+        for (var i = 0; i < 500; i += 1) {
+            if (!set[cairoKey(cursor)]) break;
+            n += 1;
+            cursor.setDate(cursor.getDate() - 1);
+        }
+        return n;
+    }
+    function paintWirdStreak() {
+        var n = wirdStreak();
+        var done = wirdDoneToday();
+        document.getElementById('wird-streak-num').textContent = arabicNumber(n);
+        document.getElementById('wird-streak-text').textContent =
+            n === 0 ? 'لسه ما بدأتش' : (n === 1 ? 'يوم واحد' : arabicNumber(n) + ' يوم ورا بعض');
+        var btn = document.getElementById('wird-done');
+        btn.textContent = done ? '✓ خلصت ورد النهارده' : 'خلصت ورد النهارده';
+        btn.setAttribute('data-done', done ? 'true' : 'false');
+    }
+    document.getElementById('wird-done').addEventListener('click', function () {
+        var key = cairoKey(new Date());
+        var list = wirdDayList();
+        var at = list.indexOf(key);
+        if (at === -1) list.push(key); else list.splice(at, 1);
+        writeJSON(WIRD_DAYS_KEY, list);
+        paintWirdStreak();
+    });
+
+    function wirdRow(host, key, item, onProgress) {
+        var row = el('div', 'dd-wird-item');
+        var text = el('div', 'dd-wird-item-text');
+        text.appendChild(el('p', 'dd-wird-text', item.text));
+        if (item.fadl) text.appendChild(el('p', 'dd-wird-fadl', item.fadl));
+        var bits = [];
+        if (item.source) bits.push(item.source);
+        if (item.count > 1) bits.push('×' + arabicNumber(item.count));
+        if (bits.length) text.appendChild(el('p', 'dd-wird-item-meta', bits.join(' · ')));
+        var btn = el('button', 'dd-wird-btn');
+        btn.type = 'button';
+        var target = item.count || 1;
+        function paint() {
+            var c = Math.min(wirdCounts()[key] || 0, target);
+            if (c >= target) {
+                btn.textContent = '✓';
+                btn.setAttribute('data-done', 'true');
+                btn.setAttribute('aria-label', 'خلصته — اضغط للتصفير');
+            } else {
+                btn.textContent = arabicNumber(c) + '/' + arabicNumber(target);
+                btn.setAttribute('data-done', 'false');
+                btn.setAttribute('aria-label', 'اضغط وعدّ الذكر');
+            }
+            if (onProgress) onProgress();
+        }
+        btn.addEventListener('click', function () {
+            var c = wirdCounts()[key] || 0;
+            setWirdCount(key, c >= target ? 0 : c + 1);
+            paint();
+        });
+        row.appendChild(text);
+        row.appendChild(btn);
+        host.appendChild(row);
+        paint();
+    }
+
+    function paintWirdVerse(data) {
+        var v = data.verses[dailyIndex(data.verses.length, wirdDay)];
+        var box = document.getElementById('wird-ayah-text');
+        var ref = document.getElementById('wird-ayah-ref');
+        var open = document.getElementById('wird-open-surah');
+        document.getElementById('wird-ayah-note').textContent = v.note || '';
+        open.textContent = 'اقرا السورة';
+        open.onclick = function () {
+            showTab('quran');
+            openSurah(v.s);
+        };
+        loadIndex().then(function () { return fetchChunk(v.s); }).then(function (arr) {
+            var sura = arr.filter(function (x) { return x.n === v.s; })[0];
+            var meta = qIndex.filter(function (x) { return x.n === v.s; })[0];
+            if (!sura || !meta) throw new Error('sura');
+            box.textContent = '';
+            for (var a = v.a; a <= v.b; a += 1) {
+                box.appendChild(el('span', 'dd-ayah', sura.ayat[a - 1] + ' '));
+                box.appendChild(el('span', 'dd-vnum', arabicNumber(a)));
+            }
+            ref.textContent = 'سورة ' + meta.name + ' — ' +
+                (v.a === v.b ? 'الآية ' + arabicNumber(v.a) : 'الآيات ' + arabicNumber(v.a) + '–' + arabicNumber(v.b));
+            open.textContent = 'اقرا سورة ' + meta.name;
+        }).catch(function () {
+            box.textContent = 'مش قادرين نحمّل الآية دلوقتي. اتأكد من النت وجرّب تاني.';
+        });
+    }
+
+    function paintWirdDhikr(data) {
+        var item = data.dhikr[dailyIndex(data.dhikr.length, wirdDay)];
+        var host = document.getElementById('wird-dhikr');
+        host.textContent = '';
+        wirdRow(host, 'd', item, null);
+    }
+
+    function paintWirdAdhkar(data) {
+        var hour = cairoHourNow();
+        var set = data.adhkar[(hour >= 4 && hour < 12) ? 'morning' : 'evening'];
+        var items = set.items;
+        var pick = [];
+        var start = dailyIndex(items.length, wirdDay);
+        for (var i = 0; i < 3 && i < items.length; i += 1) pick.push(items[(start + i) % items.length]);
+        document.getElementById('wird-adhkar-label').textContent = set.title;
+        var host = document.getElementById('wird-adhkar');
+        host.textContent = '';
+        var prog = document.getElementById('wird-adhkar-progress');
+        function progress() {
+            var doneN = 0;
+            pick.forEach(function (it, i) {
+                if ((wirdCounts()['a' + i] || 0) >= (it.count || 1)) doneN += 1;
+            });
+            prog.textContent = arabicNumber(doneN) + ' من ' + arabicNumber(pick.length);
+        }
+        pick.forEach(function (it, i) { wirdRow(host, 'a' + i, it, progress); });
+    }
+
+    function paintWirdDua(data) {
+        var d = data.duas[dailyIndex(data.duas.length, wirdDay)];
+        var host = document.getElementById('wird-dua');
+        host.textContent = '';
+        host.appendChild(el('p', 'dd-wird-dua-title', d.title));
+        host.appendChild(el('p', 'dd-wird-dua-text', d.text));
+        host.appendChild(el('p', 'dd-wird-item-meta', d.source));
+    }
+
+    function initWird(force) {
+        if (wirdReady && !force) return;
+        wirdDay = dayNumber();
+        document.getElementById('wird-date').textContent = wirdDateText();
+        loadWird().then(function (data) {
+            wirdReady = true;
+            paintWirdVerse(data);
+            paintWirdDhikr(data);
+            paintWirdAdhkar(data);
+            paintWirdDua(data);
+            paintWirdStreak();
+        }).catch(function () {
+            document.getElementById('wird-ayah-text').textContent = 'مش قادرين نحمّل ورد النهارده. اتأكد من النت وجرّب تاني.';
+        });
+    }
+    var wirdKey = cairoKey(new Date());
+    document.addEventListener('visibilitychange', function () {
+        if (document.hidden) return;
+        var k = cairoKey(new Date());
+        if (k !== wirdKey) { wirdKey = k; initWird(true); }
+    });
 
     /* ---------- start on the last tab ---------- */
     var savedTab = store('dd.tab');
